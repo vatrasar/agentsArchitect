@@ -41,7 +41,7 @@ Instead of guessing whether a prompt or model change improved the system, this h
 | **`tomato-test`**<br>*(Test Pomidora)* | Isolated single-stage & end-to-end A/B benchmarks inside sandboxed `AGM400/` workspaces. | **Zero-Leakage Camouflage:** Uses neutral names (`case_`, `run_1`) and live terminal monitoring—any agent that traverses `..` or peeks outside its local `chat.db` triggers an instant **FAIL**. |
 | **`test-zemsty`**<br>*(Test Zemsty)* | Fail-fast 3-tier agentic workflow benchmarks with planted synthetic ground-truth traps. | **Iterative Harness Loop (*"Badanie typu ziemniak"*):** Changes must pass fast **Level 1** isolated checks before advancing to **Level 2** (20–40 threads with synthetic traps). Nothing is committed until Level 2 passes. |
 | **`test-pomidora-zemsty`**<br>*(Test Pomidora Zemsty)* | Injects synthetic ground-truth traps directly into existing `AGM400/` stage snapshots and verifies outcomes via System 1. | **Deterministic Trap Verification:** Tests exact stage regressions without re-running the entire multi-hour pipeline from Stage 0. |
-| **`agent-token-analytics`** | Profiles token usage, cost, latency, and thread-inspection redundancy across subagent hierarchies. | **Subtree Rollups (*"Worek Poddrzewa"*):** Rolls up nested subagent costs and generates 7-chart interactive HTML dashboards to spot wasteful token loops. |
+| **`agent-token-analytics`** | Profiles token usage, cost, latency, and thread-inspection redundancy across subagent hierarchies. | **Subtree Rollups:** Rolls up nested subagent costs and generates 7-chart interactive HTML dashboards to spot wasteful token loops. |
 
 > [!NOTE]
 > **Why is the sandbox named `AGM400/`?** Modern AI models exhibit *eval awareness*—if they spot giveaway folder names like `test/`, `eval/`, `benchmark/`, or `variant/`, they recognize they are being evaluated and alter their behavior. Using a neutral, opaque name (`AGM400/`) alongside neutral run IDs (`case_`, `audit_`, `run_1`) keeps agents behaving naturally, just as they would in production.
@@ -53,6 +53,9 @@ Instead of guessing whether a prompt or model change improved the system, this h
 * **[`Agents.md`](rules/Agents.md):** Enforces the **Stateless Package Boundary** (all databases, configs, and tests live outside `project/`), **≤500-line modularity ceiling** per Python file, **cross-branch synchronization** (`analiza-osobowosci` ↔ `wyszukiwanie-informacji`), **language-agnostic & zero-hardcoded-entity** design, and the human-friendly translation standard.
 * **[`model-and-eval-governance.md`](rules/model-and-eval-governance.md):** Governs System-1 Decisions API, 1M-context SLMs, and System 3/4 models; enforces an **absolute ban on silent model substitution** (if a model fails, halt and ask the user) and **anti-test-tampering** (never weaken a test input or ground truth after a `FAIL` just to make it pass).
 * **[`stan.md`](rules/stan.md):** Live architectural map of the workspace layout, RAT-FBP engine, and CLI toolset.
+
+> [!TIP]
+> **Living Architecture Memory (`road-map` & `roadmap-sync`):** Large agentic codebases quickly suffer from architectural drift across sessions. Before modifying any pipeline stage, script, or gate, the developer agent is required to load the [`road-map`](skills/road-map/SKILL.md) skill—and immediately after completing changes, run [`roadmap-sync`](skills/roadmap-sync/SKILL.md) to update both the skill and the interactive `roadMap.html` dashboard. This kept the agent continuously aware of the exact end-to-end call tree, schemas, and invariants across dozens of iterations.
 
 ---
 
